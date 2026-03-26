@@ -5,6 +5,7 @@ import com.github.gabrielsmartins.boletoflow.dto.BoletoDTO;
 import com.github.gabrielsmartins.boletoflow.entity.Boleto;
 import com.github.gabrielsmartins.boletoflow.entity.enums.StatusBoleto;
 import com.github.gabrielsmartins.boletoflow.repository.BoletoRepository;
+import com.github.gabrielsmartins.boletoflow.service.kafka.BoletoProducer;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
@@ -15,8 +16,9 @@ import static com.github.gabrielsmartins.boletoflow.mapper.BoletoMapper.toDTO;
 @Service
 @RequiredArgsConstructor
 public class BoletoService {
-
     private final BoletoRepository boletoRepository;
+
+    private final BoletoProducer boletoProducer;
 
     public BoletoDTO salvar(String codigoBarras) {
         var boleto = boletoRepository.findByCodigoBarras(codigoBarras);
@@ -34,6 +36,7 @@ public class BoletoService {
                 .build();
 
         boletoRepository.save(boletoEntity);
+        boletoProducer.enviarMensagem(toDTO(boletoEntity));
 
         return toDTO(boletoEntity);
     }
