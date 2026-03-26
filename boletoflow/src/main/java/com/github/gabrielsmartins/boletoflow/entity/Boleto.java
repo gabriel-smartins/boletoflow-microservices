@@ -12,7 +12,7 @@ import java.time.LocalDateTime;
 @AllArgsConstructor
 @NoArgsConstructor
 @Builder
-public class BoletoEntity {
+public class Boleto {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
@@ -21,6 +21,7 @@ public class BoletoEntity {
     private String codigoBarras;
 
     @Column(name = "status_boleto")
+    @Enumerated(EnumType.STRING)
     private StatusBoleto statusBoleto;
 
     @Column(name = "data_criacao")
