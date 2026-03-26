@@ -3,6 +3,7 @@ package com.github.gabrielsmartins.boletoflow.controller;
 import com.github.gabrielsmartins.boletoflow.dto.BoletoDTO;
 import com.github.gabrielsmartins.boletoflow.dto.BoletoRequestDTO;
 import com.github.gabrielsmartins.boletoflow.service.BoletoService;
+import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -19,7 +20,7 @@ public class BoletoController {
     private final BoletoService boletoService;
 
     @PostMapping
-    public ResponseEntity<BoletoDTO> salvar(@RequestBody BoletoRequestDTO request){
+    public ResponseEntity<BoletoDTO> salvar(@Valid @RequestBody BoletoRequestDTO request){
 
         BoletoDTO boleto = boletoService.salvar(request.getCodigoBarras());
 
