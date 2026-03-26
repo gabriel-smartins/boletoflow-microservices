@@ -1,5 +1,6 @@
 package com.github.gabrielsmartins.boletoflow.service;
 
+import com.github.gabrielsmartins.boletoflow.controller.exception.BoletoPagamentoDuplicadoException;
 import com.github.gabrielsmartins.boletoflow.dto.BoletoDTO;
 import com.github.gabrielsmartins.boletoflow.entity.Boleto;
 import com.github.gabrielsmartins.boletoflow.entity.enums.StatusBoleto;
@@ -21,7 +22,7 @@ public class BoletoService {
         var boleto = boletoRepository.findByCodigoBarras(codigoBarras);
 
         if (boleto.isPresent()) {
-            throw new RuntimeException("Já existe uma solicitação de pagamento para esse boleto.");
+            throw new BoletoPagamentoDuplicadoException("Já existe uma solicitação de pagamento para esse boleto.");
         }
 
         var boletoEntity = Boleto
