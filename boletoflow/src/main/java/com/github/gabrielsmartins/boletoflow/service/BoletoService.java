@@ -1,0 +1,40 @@
+package com.github.gabrielsmartins.boletoflow.service;
+
+import com.github.gabrielsmartins.boletoflow.dto.BoletoDTO;
+import com.github.gabrielsmartins.boletoflow.entity.Boleto;
+import com.github.gabrielsmartins.boletoflow.entity.enums.StatusBoleto;
+import com.github.gabrielsmartins.boletoflow.repository.BoletoRepository;
+import lombok.RequiredArgsConstructor;
+import org.springframework.stereotype.Service;
+
+import java.time.LocalDateTime;
+
+import static com.github.gabrielsmartins.boletoflow.mapper.BoletoMapper.toDTO;
+
+@Service
+@RequiredArgsConstructor
+public class BoletoService {
+
+    private final BoletoRepository boletoRepository;
+
+    public BoletoDTO salvar(String codigoBarras) {
+        var boleto = boletoRepository.findByCodigoBarras(codigoBarras);
+
+        if (boleto.isPresent()) {
+            throw new RuntimeException("Já existe uma solicitação de pagamento para esse boleto.");
+        }
+
+        var boletoEntity = Boleto
+                .builder()
+                .codigoBarras(codigoBarras)
+                .statusBoleto(StatusBoleto.INICIALIZADO)
+                .dataCriacao(LocalDateTime.now())
+                .dataAtualizacao(LocalDateTime.now())
+                .build();
+
+        boletoRepository.save(boletoEntity);
+
+        return toDTO(boletoEntity);
+    }
+
+}
