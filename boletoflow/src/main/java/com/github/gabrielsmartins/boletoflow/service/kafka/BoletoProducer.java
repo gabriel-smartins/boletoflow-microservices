@@ -1,6 +1,6 @@
 package com.github.gabrielsmartins.boletoflow.service.kafka;
 
-import com.github.gabrielsmartins.boletoflow.dto.BoletoDTO;
+import br.com.github.gabrielsmartins.avro.Boleto;
 import lombok.RequiredArgsConstructor;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.kafka.core.KafkaTemplate;
@@ -14,7 +14,7 @@ public class BoletoProducer {
     @Value("${api.kafka.topico-boleto}")
     private String topico;
 
-    public void enviarMensagem(BoletoDTO boleto) {
+    public void enviarMensagem(Boleto boleto) {
         kafkaTemplate.send(topico, boleto);
     }
 }

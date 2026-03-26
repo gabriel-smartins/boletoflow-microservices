@@ -11,6 +11,7 @@ import org.springframework.stereotype.Service;
 
 import java.time.LocalDateTime;
 
+import static com.github.gabrielsmartins.boletoflow.mapper.BoletoMapper.toAvro;
 import static com.github.gabrielsmartins.boletoflow.mapper.BoletoMapper.toDTO;
 
 @Service
@@ -36,7 +37,7 @@ public class BoletoService {
                 .build();
 
         boletoRepository.save(boletoEntity);
-        boletoProducer.enviarMensagem(toDTO(boletoEntity));
+        boletoProducer.enviarMensagem(toAvro(boletoEntity));
 
         return toDTO(boletoEntity);
     }

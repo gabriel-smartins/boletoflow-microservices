@@ -14,4 +14,12 @@ public class BoletoMapper {
                 .dataAtualizacao(boleto.getDataAtualizacao())
                 .build();
     }
+
+    public static br.com.github.gabrielsmartins.avro.Boleto toAvro(Boleto boleto){
+        return br.com.github.gabrielsmartins.avro.Boleto
+                .newBuilder()
+                .setCodigoBarras(boleto.getCodigoBarras())
+                .setStatusBoleto(boleto.getStatusBoleto().toString())
+                .build();
+    }
 }
