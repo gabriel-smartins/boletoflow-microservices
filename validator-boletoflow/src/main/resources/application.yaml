@@ -16,6 +16,19 @@ spring:
     properties:
       hibernate:
         dialect: org.hibernate.dialect.H2Dialect
+  kafka:
+    properties:
+      schema.registry.url: http://localhost:${SCHEMA_REGISTRY_PORT:8081}
+      specific.avro.reader: true
+    bootstrap-servers: localhost:${KAFKA_EXTERNAL_PORT:9092}
+    consumer:
+      key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      value-deserializer: io.confluent.kafka.serializers.KafkaAvroDeserializer
+      group-id: validator-boletoflow
+
+api:
+  kafka:
+    topico-boleto: solicitacao-boleto
 
 server:
   port: 8383
