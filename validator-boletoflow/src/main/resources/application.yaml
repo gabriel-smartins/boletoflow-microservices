@@ -27,10 +27,14 @@ spring:
       key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
       value-deserializer: io.confluent.kafka.serializers.KafkaAvroDeserializer
       group-id: validator-boletoflow
+    producer:
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+      value-serializer: io.confluent.kafka.serializers.KafkaAvroSerializer
 
 api:
   kafka:
     topico-boleto: solicitacao-boleto
+    topico-notificacao: notificacao-boleto
 
 server:
   port: 8383
