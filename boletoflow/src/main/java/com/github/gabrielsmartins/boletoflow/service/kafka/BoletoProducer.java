@@ -15,6 +15,13 @@ public class BoletoProducer {
     private String topico;
 
     public void enviarMensagem(Boleto boleto) {
-        kafkaTemplate.send(topico, boleto);
+        kafkaTemplate.send(topico, getKey(boleto), boleto);
+    }
+
+    private String getKey(Boleto boleto) {
+        if (boleto.getCodigoBarras().toString().charAt(0) == '2') {
+            return "chave1";
+        }
+        return "chave2";
     }
 }
