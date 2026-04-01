@@ -42,4 +42,16 @@ public class GlobalExceptionHandler {
 
         return new ResponseEntity<>(response, HttpStatus.CONFLICT);
     }
+
+    @ExceptionHandler(ResourceNotFoundException.class)
+    public ResponseEntity<Object> handleException(ResourceNotFoundException exception, WebRequest request) {
+        var response = ErroResponse.builder()
+                .erro(exception.getMessage())
+                .codigo(HttpStatus.NOT_FOUND.value())
+                .timestamp(new Date())
+                .path(request.getDescription(false))
+                .build();
+
+        return new ResponseEntity<>(response, HttpStatus.NOT_FOUND);
+    }
 }
