@@ -1,6 +1,7 @@
 package com.github.gabrielsmartins.boletoflow.service;
 
 import com.github.gabrielsmartins.boletoflow.controller.exception.BoletoPagamentoDuplicadoException;
+import com.github.gabrielsmartins.boletoflow.controller.exception.ResourceNotFoundException;
 import com.github.gabrielsmartins.boletoflow.dto.BoletoDTO;
 import com.github.gabrielsmartins.boletoflow.entity.Boleto;
 import com.github.gabrielsmartins.boletoflow.entity.enums.StatusBoleto;
@@ -40,6 +41,24 @@ public class BoletoService {
         boletoProducer.enviarMensagem(toAvro(boletoEntity));
 
         return toDTO(boletoEntity);
+    }
+
+    public void atualizar(Boleto boleto) {
+        Boleto boletoAtual = recuperarBoleto(boleto.getCodigoBarras());
+
+        boletoAtual.setStatusBoleto(boleto.getStatusBoleto());
+        boletoAtual.setDataAtualizacao(LocalDateTime.now());
+
+        boletoRepository.save(boletoAtual);
+    }
+
+    public BoletoDTO buscarBoletoPorCodigoBarras(String codigoBarras) {
+        return toDTO(recuperarBoleto(codigoBarras));
+    }
+
+    private Boleto recuperarBoleto(String codigoBarras) {
+        return boletoRepository.findByCodigoBarras(codigoBarras)
+                .orElseThrow(() -> new ResourceNotFoundException("Boleto não encontrado"));
     }
 
 }
