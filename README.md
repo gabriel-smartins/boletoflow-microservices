@@ -149,8 +149,3 @@ H2 Console (desenvolvimento):
 - Testes: executar `./mvnw -f <module> test` nos módulos.
 
 ---
-
-Se quiser, eu posso:
-
-- adicionar exemplos de `dockerfile`/`docker-compose` para empacotar os microsserviços, ou
-- criar scripts de integração simples para demonstrar envio/consumo de mensagens (curl + kafka-console-consumer).
